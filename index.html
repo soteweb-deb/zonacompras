@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zona Compras</title>
+  <meta name="description" content="Descubrí las mejores tiendas y ofertas de Encarnación, Paraguay. Compará precios y encontrá tu próxima compra en Zona Compras." />
+  <meta property="og:title" content="Zona Compras" />
+  <meta property="og:description" content="Tu experiencia de compras en Encarnación." />
+  <meta property="og:image" content="https://placehold.org/1200x630" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Swiper CSS (v11) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+  <!-- Tailwind (v3.4) CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.10"></script>
+  <script>
+    // Tailwind runtime config
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-red': '#EB5757',
+            'brand-blue': '#416A8D',
+          },
+          container: { center: true, padding: '1rem' },
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; }
+  </style>
+</head>
+
+<body class="bg-white text-slate-800 antialiased">
+  <!-- Header -->
+  <header class="border-b border-slate-200 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/60 md:sticky md:top-0 md:z-50">
+    <div class="container flex items-center justify-between gap-4 py-3">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2" aria-label="Zona Compras - Inicio">
+        <img src="https://placehold.org/180x36" alt="Zona Compras" class="h-8 md:h-10 w-auto object-contain" />
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6" role="navigation" aria-label="Principal">
+        <a href="#" class="text-sm font-medium hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue rounded">Productos</a>
+        <a href="#" class="text-sm font-medium hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue rounded">Tiendas</a>
+        <a href="#" class="text-sm font-medium hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue rounded">Zonas</a>
+        <a href="#" class="text-sm font-medium hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue rounded">En Vivo</a>
+      </nav>
+
+      <!-- CTA + Redes -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#" class="inline-flex items-center justify-center rounded-lg bg-brand-red px-4 py-2 text-sm font-semibold text-white shadow hover:bg-brand-red/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-blue">Quiero ser parte</a>
+        <div class="flex items-center gap-2" aria-label="Redes sociales">
+          <a href="#" class="p-2 rounded hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue" aria-label="Facebook">
+            <!-- Simple icon -->
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-9h3l1-4h-4V7a1 1 0 0 1 1-1h3V2h-3a5 5 0 0 0-5 5v2H6v4h3v9h4z"/></svg>
+          </a>
+          <a href="#" class="p-2 rounded hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue" aria-label="Instagram">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 4a5 5 0 1 1-5 5 5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 1 0 14.8 13 2.8 2.8 0 0 0 12 8.2zM17.8 5.8a1.2 1.2 0 1 1-1.2 1.2 1.2 1.2 0 0 1 1.2-1.2z"/></svg>
+          </a>
+          <a href="#" class="p-2 rounded hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue" aria-label="TikTok">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21 8.5a7.1 7.1 0 0 1-5-1.9V16a6 6 0 1 1-6-6 6.2 6.2 0 0 1 1 .08V13a3 3 0 1 0 2 2.82V2h4a7.1 7.1 0 0 0 4 6.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button id="menuBtn" class="md:hidden inline-flex items-center justify-center rounded-lg border border-slate-300 p-2 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue" aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menú">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-slate-200" role="navigation" aria-label="Móvil">
+      <div class="container py-3 grid gap-2">
+        <a href="#" class="py-2 text-sm font-medium hover:text-brand-blue">Productos</a>
+        <a href="#" class="py-2 text-sm font-medium hover:text-brand-blue">Tiendas</a>
+        <a href="#" class="py-2 text-sm font-medium hover:text-brand-blue">Zonas</a>
+        <a href="#" class="py-2 text-sm font-medium hover:text-brand-blue">En Vivo</a>
+        <a href="#" class="mt-2 inline-flex items-center justify-center rounded-lg bg-brand-red px-4 py-2 text-sm font-semibold text-white hover:bg-brand-red/90">Quiero ser parte</a>
+        <div class="flex items-center gap-3 pt-2">
+          <span class="text-xs text-slate-500">Síguenos</span>
+          <a href="#" aria-label="Facebook" class="p-2 rounded hover:bg-slate-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-9h3l1-4h-4V7a1 1 0 0 1 1-1h3V2h-3a5 5 0 0 0-5 5v2H6v4h3v9h4z"/></svg></a>
+          <a href="#" aria-label="Instagram" class="p-2 rounded hover:bg-slate-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 4a5 5 0 1 1-5 5 5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 1 0 14.8 13 2.8 2.8 0 0 0 12 8.2zM17.8 5.8a1.2 1.2 0 1 1-1.2 1.2 1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>
+          <a href="#" aria-label="TikTok" class="p-2 rounded hover:bg-slate-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21 8.5a7.1 7.1 0 0 1-5-1.9V16a6 6 0 1 1-6-6 6.2 6.2 0 0 1 1 .08V13a3 3 0 1 0 2 2.82V2h4a7.1 7.1 0 0 0 4 6.5z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="relative">
+    <!-- Hero Slider -->
+    <section aria-labelledby="hero-heading" class="pt-4">
+      <h2 id="hero-heading" class="sr-only">Promociones destacadas</h2>
+      <div class="container">
+        <div class="swiper hero-swiper rounded-2xl shadow ring-1 ring-slate-100 overflow-hidden">
+          <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <div class="swiper-slide">
+              <div class="relative w-full aspect-[32/10] sm:aspect-[16/6] md:aspect-[16/5] lg:aspect-[32/10]">
+                <img src="https://placehold.org/1280x400" alt="Slide 1" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" decoding="async" />
+                <div class="absolute inset-0 flex items-center">
+                  <div class="p-4 sm:p-8 lg:p-10">
+                    <h3 class="max-w-xl text-white text-xl sm:text-2xl lg:text-3xl font-extrabold drop-shadow">Tu experiencia de compras en Encarnación</h3>
+                    <div class="mt-4 flex items-center gap-3">
+                      <a href="#" class="inline-flex items-center rounded-lg bg-brand-red px-4 py-2 text-sm font-semibold text-white shadow hover:bg-brand-red/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80">Ver tiendas</a>
+                      <a href="#" class="inline-flex items-center rounded-lg bg-white/95 px-4 py-2 text-sm font-semibold text-brand-blue shadow hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">Explorar</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="swiper-slide">
+              <div class="relative w-full aspect-[32/10] sm:aspect-[16/6] md:aspect-[16/5] lg:aspect-[32/10]">
+                <img src="https://placehold.org/1280x400?text=Promo+2" alt="Slide 2" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="swiper-slide">
+              <div class="relative w-full aspect-[32/10] sm:aspect-[16/6] md:aspect-[16/5] lg:aspect-[32/10]">
+                <img src="https://placehold.org/1280x400?text=Promo+3" alt="Slide 3" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+          <!-- Controls -->
+          <div class="swiper-button-prev !text-white"></div>
+          <div class="swiper-button-next !text-white"></div>
+          <div class="swiper-pagination !bottom-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buscador -->
+    <section class="py-4">
+      <div class="container">
+        <form role="search" aria-label="Buscador" class="mx-auto max-w-5xl">
+          <label for="q" class="sr-only">¿Qué estás buscando hoy?</label>
+          <div class="flex rounded-xl border border-slate-300 bg-white p-2 shadow-sm focus-within:ring-2 focus-within:ring-brand-blue/60">
+            <input id="q" name="q" type="search" placeholder="Buscar productos..." class="w-full rounded-lg px-4 py-3 outline-none" />
+            <button type="submit" class="ml-2 inline-flex items-center rounded-lg bg-brand-blue px-5 py-3 text-sm font-semibold text-white hover:bg-brand-blue/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">Buscar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Tiendas Destacadas -->
+    <section class="py-6">
+      <div class="container">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-lg sm:text-xl font-semibold">Tiendas Destacadas</h2>
+          <div class="hidden sm:block text-sm text-slate-500">Carrusel de logos 150×150</div>
+        </div>
+
+        <div class="swiper logos-swiper">
+          <div class="swiper-wrapper">
+            <!-- 6 logos -->
+            <!-- Item -->
+            <div class="swiper-slide">
+              <a href="#" class="group block rounded-2xl bg-white p-4 shadow ring-1 ring-slate-100 hover:ring-brand-blue transition">
+                <img src="https://placehold.org/150x150" alt="Tienda 1" class="mx-auto h-36 w-36 object-contain" loading="lazy" decoding="async" />
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="group block rounded-2xl bg-white p-4 shadow ring-1 ring-slate-100 hover:ring-brand-blue transition">
+                <img src="https://placehold.org/150x150?text=2" alt="Tienda 2" class="mx-auto h-36 w-36 object-contain" loading="lazy" decoding="async" />
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="group block rounded-2xl bg-white p-4 shadow ring-1 ring-slate-100 hover:ring-brand-blue transition">
+                <img src="https://placehold.org/150x150?text=3" alt="Tienda 3" class="mx-auto h-36 w-36 object-contain" loading="lazy" decoding="async" />
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="group block rounded-2xl bg-white p-4 shadow ring-1 ring-slate-100 hover:ring-brand-blue transition">
+                <img src="https://placehold.org/150x150?text=4" alt="Tienda 4" class="mx-auto h-36 w-36 object-contain" loading="lazy" decoding="async" />
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="group block rounded-2xl bg-white p-4 shadow ring-1 ring-slate-100 hover:ring-brand-blue transition">
+                <img src="https://placehold.org/150x150?text=5" alt="Tienda 5" class="mx-auto h-36 w-36 object-contain" loading="lazy" decoding="async" />
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="group block rounded-2xl bg-white p-4 shadow ring-1 ring-slate-100 hover:ring-brand-blue transition">
+                <img src="https://placehold.org/150x150?text=6" alt="Tienda 6" class="mx-auto h-36 w-36 object-contain" loading="lazy" decoding="async" />
+              </a>
+            </div>
+          </div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorías -->
+    <section class="py-6">
+      <div class="container">
+        <h2 class="mb-3 text-lg sm:text-xl font-semibold">Categorías</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3">
+          <!-- chip -->
+          <button class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm hover:border-brand-blue hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-brand-blue"></span> Moda
+          </button>
+          <button class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm hover:border-brand-blue hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-brand-blue"></span> Alimentos
+          </button>
+          <button class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm hover:border-brand-blue hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-brand-blue"></span> Electrónicos
+          </button>
+          <button class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm hover:border-brand-blue hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-brand-blue"></span> Hogar
+          </button>
+          <button class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm hover:border-brand-blue hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-brand-blue"></span> Deportes
+          </button>
+          <button class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm hover:border-brand-blue hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-brand-blue"></span> Belleza
+          </button>
+          <button class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm hover:border-brand-blue hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-brand-blue"></span> Óptica
+          </button>
+          <button class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm hover:border-brand-blue hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-brand-blue"></span> Varios
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Franja CTA -->
+    <section class="py-8">
+      <div class="container">
+        <div class="rounded-2xl bg-gradient-to-r from-brand-blue to-brand-red px-6 py-8 text-center shadow ring-1 ring-slate-100">
+          <h2 class="text-white text-lg sm:text-2xl font-bold">Descubrí las mejores tiendas de Encarnación Paraguay</h2>
+          <p class="mt-1 text-white/90">Zona Alta, Circuito Comercial y más zonas destacadas</p>
+          <a href="#" class="mt-4 inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-blue shadow hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Ver Tiendas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Añadidos recientemente -->
+    <section class="py-6">
+      <div class="container">
+        <h2 class="mb-3 text-lg sm:text-xl font-semibold">Añadidos recientemente</h2>
+        <div class="swiper recent-swiper">
+          <div class="swiper-wrapper">
+            <!-- 10 items -->
+            <!-- Card -->
+            <!-- Repeat 10 times with small variations -->
+            <div class="swiper-slide">
+              <a href="#" class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm hover:border-brand-blue focus:outline-none">
+                <img src="https://placehold.org/60x60" alt="Nuevo 1" class="h-15 w-15 rounded object-contain" loading="lazy" decoding="async" />
+                <div>
+                  <p class="text-sm font-medium">Producto/tienda 1</p>
+                  <p class="text-xs text-slate-500">20/08/2025</p>
+                </div>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm hover:border-brand-blue">
+                <img src="https://placehold.org/60x60?text=2" alt="Nuevo 2" class="h-15 w-15 rounded object-contain" loading="lazy" decoding="async" />
+                <div><p class="text-sm font-medium">Producto/tienda 2</p><p class="text-xs text-slate-500">20/08/2025</p></div>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm hover:border-brand-blue">
+                <img src="https://placehold.org/60x60?text=3" alt="Nuevo 3" class="h-15 w-15 rounded object-contain" loading="lazy" decoding="async" />
+                <div><p class="text-sm font-medium">Producto/tienda 3</p><p class="text-xs text-slate-500">19/08/2025</p></div>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm hover:border-brand-blue">
+                <img src="https://placehold.org/60x60?text=4" alt="Nuevo 4" class="h-15 w-15 rounded object-contain" loading="lazy" decoding="async" />
+                <div><p class="text-sm font-medium">Producto/tienda 4</p><p class="text-xs text-slate-500">19/08/2025</p></div>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm hover:border-brand-blue">
+                <img src="https://placehold.org/60x60?text=5" alt="Nuevo 5" class="h-15 w-15 rounded object-contain" loading="lazy" decoding="async" />
+                <div><p class="text-sm font-medium">Producto/tienda 5</p><p class="text-xs text-slate-500">19/08/2025</p></div>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm hover:border-brand-blue">
+                <img src="https://placehold.org/60x60?text=6" alt="Nuevo 6" class="h-15 w-15 rounded object-contain" loading="lazy" decoding="async" />
+                <div><p class="text-sm font-medium">Producto/tienda 6</p><p class="text-xs text-slate-500">18/08/2025</p></div>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm hover:border-brand-blue">
+                <img src="https://placehold.org/60x60?text=7" alt="Nuevo 7" class="h-15 w-15 rounded object-contain" loading="lazy" decoding="async" />
+                <div><p class="text-sm font-medium">Producto/tienda 7</p><p class="text-xs text-slate-500">18/08/2025</p></div>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm hover:border-brand-blue">
+                <img src="https://placehold.org/60x60?text=8" alt="Nuevo 8" class="h-15 w-15 rounded object-contain" loading="lazy" decoding="async" />
+                <div><p class="text-sm font-medium">Producto/tienda 8</p><p class="text-xs text-slate-500">18/08/2025</p></div>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm hover:border-brand-blue">
+                <img src="https://placehold.org/60x60?text=9" alt="Nuevo 9" class="h-15 w-15 rounded object-contain" loading="lazy" decoding="async" />
+                <div><p class="text-sm font-medium">Producto/tienda 9</p><p class="text-xs text-slate-500">17/08/2025</p></div>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#" class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm hover:border-brand-blue">
+                <img src="https://placehold.org/60x60?text=10" alt="Nuevo 10" class="h-15 w-15 rounded object-contain" loading="lazy" decoding="async" />
+                <div><p class="text-sm font-medium">Producto/tienda 10</p><p class="text-xs text-slate-500">17/08/2025</p></div>
+              </a>
+            </div>
+          </div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Añadidos recientemente (listado) -->
+<section class="py-6" aria-labelledby="recent-added-title">
+  <div class="container">
+    <h2 id="recent-added-title" class="mb-3 text-lg sm:text-xl font-semibold">
+      Añadidos recientemente
+    </h2>
+
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <!-- Encabezado: 5 columnas en móvil; 5-3-2-1-1 en md+ -->
+      <div class="grid grid-cols-5 md:grid-cols-12 gap-x-4 md:gap-x-8 px-4 py-2 bg-slate-50
+                  text-[11px] font-semibold uppercase tracking-wide text-slate-600">
+        <div class="col-span-1 md:col-span-5">Nombre del producto</div>
+        <div class="col-span-1 md:col-span-3">Categoría</div>
+        <div class="col-span-1 md:col-span-2 text-right">Precio</div>
+        <div class="col-span-1 md:col-span-1">Tienda</div>
+        <div class="col-span-1 md:col-span-1 text-center">
+  <span class="sr-only">Consultar por WhatsApp</span>
+</div>
+
+      </div>
+
+      <!-- Contenedor que el script pobla -->
+      <div id="recentProductsList" class="divide-y divide-slate-200"></div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-slate-200 bg-slate-50">
+    <div class="container py-10 grid gap-8 md:grid-cols-3">
+      <div>
+        <h3 class="text-base font-semibold">Acerca de</h3>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600">
+          <li><a href="#" class="hover:text-brand-blue">Quiénes somos</a></li>
+          <li><a href="#" class="hover:text-brand-blue">Política de Privacidad</a></li>
+          <li><a href="#" class="hover:text-brand-blue">Términos y Condiciones</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-base font-semibold">Enlaces</h3>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600">
+          <li><a href="#" class="hover:text-brand-blue">Productos</a></li>
+          <li><a href="#" class="hover:text-brand-blue">Tiendas</a></li>
+          <li><a href="#" class="hover:text-brand-blue">En Vivo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-base font-semibold">Contacto</h3>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600">
+          <li><a href="#" class="hover:text-brand-blue">Contáctenos</a></li>
+          <li><a href="#" class="hover:text-brand-blue">Soporte</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-200">
+      <div class="container flex flex-col sm:flex-row items-center justify-between gap-3 py-4 text-sm text-slate-600">
+        <p>Zona Compras ©Copyright 2025 by <a href="https://soteweb.com" target="_blank" class="text-brand-blue hover:underline">Soteweb</a></p>
+        <div class="flex items-center gap-4">
+          <a href="#" class="hover:text-brand-blue">Facebook</a>
+          <a href="#" class="hover:text-brand-blue">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    // Mobile Menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', !expanded);
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // Prefers reduced motion: disable autoplay
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Hero Swiper
+    const heroSwiper = new Swiper('.hero-swiper', {
+      loop: true,
+      autoplay: prefersReduced ? false : { delay: 4200, disableOnInteraction: false },
+      pagination: { el: '.hero-swiper .swiper-pagination', clickable: true },
+      navigation: {
+        nextEl: '.hero-swiper .swiper-button-next',
+        prevEl: '.hero-swiper .swiper-button-prev',
+      },
+      a11y: { enabled: true },
+    });
+
+    // Logos (Destacadas) Swiper
+    const logosSwiper = new Swiper('.logos-swiper', {
+      loop: true,
+      autoplay: prefersReduced ? false : { delay: 3000, pauseOnMouseEnter: true },
+      spaceBetween: 16,
+      slidesPerView: 2,
+      breakpoints: {
+        480: { slidesPerView: 3 },
+        768: { slidesPerView: 4 },
+        1024: { slidesPerView: 5 },
+        1280: { slidesPerView: 6 },
+      },
+      navigation: {
+        nextEl: '.logos-swiper .swiper-button-next',
+        prevEl: '.logos-swiper .swiper-button-prev',
+      },
+      a11y: { enabled: true },
+    });
+
+    // Recent (Añadidos) Swiper
+    const recentSwiper = new Swiper('.recent-swiper', {
+      loop: true,
+      autoplay: prefersReduced ? false : { delay: 2800, pauseOnMouseEnter: true },
+      spaceBetween: 16,
+      slidesPerView: 1.4,
+      breakpoints: {
+        480: { slidesPerView: 2.2 },
+        640: { slidesPerView: 3 },
+        768: { slidesPerView: 4 },
+        1024: { slidesPerView: 5 },
+        1280: { slidesPerView: 6 },
+      },
+      navigation: {
+        nextEl: '.recent-swiper .swiper-button-next',
+        prevEl: '.recent-swiper .swiper-button-prev',
+      },
+      a11y: { enabled: true },
+    });
+  </script>
+  <script id="recentProductsData" type="application/json">
+{
+  "items": [
+    { "name": "Camisa de algodón",              "category": "Indumentaria", "price": 85000,    "shopName": "Casa López",              "shopWhatsapp": "+595 71 000001" },
+    { "name": "Pantalón jean",                  "category": "Indumentaria", "price": 150000,   "shopName": "Casa López",              "shopWhatsapp": "+595 71 000001" },
+    { "name": "Remera estampada",               "category": "Indumentaria", "price": 70000,    "shopName": "Casa López",              "shopWhatsapp": "+595 71 000001" },
+    { "name": "Campera deportiva",              "category": "Indumentaria", "price": 280000,   "shopName": "Casa López",              "shopWhatsapp": "+595 71 000001" },
+    { "name": "Vestido verano",                 "category": "Indumentaria", "price": 190000,   "shopName": "Casa López",              "shopWhatsapp": "+595 71 000001" },
+
+    { "name": "Zapatillas Urban",               "category": "Calzado",      "price": 220000,   "shopName": "MultiShop Encarnación",   "shopWhatsapp": "+595 71 000002" },
+    { "name": "Lego set básico 200 piezas",     "category": "Juguetería",   "price": 250000,   "shopName": "MultiShop Encarnación",   "shopWhatsapp": "+595 71 000002" },
+    { "name": "Muñeca articulada deluxe",       "category": "Juguetería",   "price": 180000,   "shopName": "MultiShop Encarnación",   "shopWhatsapp": "+595 71 000002" },
+
+    { "name": "Auriculares Bluetooth",          "category": "Electrónica",  "price": 180000,   "shopName": "ElectroMax",              "shopWhatsapp": "+595 71 000005" },
+    { "name": "Smart TV 43\"",                  "category": "Electrónica",  "price": 2500000,  "shopName": "ElectroMax",              "shopWhatsapp": "+595 71 000005" },
+    { "name": "Parlante portátil",              "category": "Electrónica",  "price": 230000,   "shopName": "ElectroMax",              "shopWhatsapp": "+595 71 000005" },
+    { "name": "Power bank 10.000mAh",           "category": "Electrónica",  "price": 120000,   "shopName": "ElectroMax",              "shopWhatsapp": "+595 71 000005" },
+    { "name": "Cámara IP WiFi",                 "category": "Electrónica",  "price": 310000,   "shopName": "ElectroMax",              "shopWhatsapp": "+595 71 000005" },
+
+    { "name": "Notebook 15.6\" Ryzen 5",        "category": "Informática",  "price": 5500000,  "shopName": "TecnoPlus",               "shopWhatsapp": "+595 71 000006" },
+    { "name": "Mouse inalámbrico",              "category": "Informática",  "price": 85000,    "shopName": "TecnoPlus",               "shopWhatsapp": "+595 71 000006" },
+    { "name": "Teclado mecánico",               "category": "Informática",  "price": 320000,   "shopName": "TecnoPlus",               "shopWhatsapp": "+595 71 000006" },
+    { "name": "SSD 480GB",                      "category": "Informática",  "price": 350000,   "shopName": "TecnoPlus",               "shopWhatsapp": "+595 71 000006" },
+    { "name": "Router WiFi 6",                  "category": "Informática",  "price": 450000,   "shopName": "TecnoPlus",               "shopWhatsapp": "+595 71 000006" },
+    { "name": "Monitor 24\" FHD",               "category": "Informática",  "price": 1300000,  "shopName": "TecnoPlus",               "shopWhatsapp": "+595 71 000006" },
+    { "name": "Impresora multifunción",         "category": "Informática",  "price": 1550000,  "shopName": "TecnoPlus",               "shopWhatsapp": "+595 71 000006" },
+
+    { "name": "Juego de sábanas queen",         "category": "Hogar",        "price": 210000,   "shopName": "Hogar & Deco",            "shopWhatsapp": "+595 71 000007" },
+    { "name": "Almohada viscoelástica",         "category": "Hogar",        "price": 130000,   "shopName": "Hogar & Deco",            "shopWhatsapp": "+595 71 000007" },
+    { "name": "Lámpara de escritorio LED",      "category": "Hogar",        "price": 95000,    "shopName": "Hogar & Deco",            "shopWhatsapp": "+595 71 000007" },
+    { "name": "Cafetera de filtro",             "category": "Hogar",        "price": 380000,   "shopName": "Hogar & Deco",            "shopWhatsapp": "+595 71 000007" },
+
+    { "name": "Pelota fútbol N°5",              "category": "Deportes",     "price": 160000,   "shopName": "SportZone",               "shopWhatsapp": "+595 71 000008" },
+    { "name": "Bicicleta MTB 29\"",             "category": "Deportes",     "price": 4200000,  "shopName": "SportZone",               "shopWhatsapp": "+595 71 000008" },
+    { "name": "Guantes de entrenamiento",       "category": "Deportes",     "price": 90000,    "shopName": "SportZone",               "shopWhatsapp": "+595 71 000008" },
+
+    { "name": "Perfume 50ml",                   "category": "Belleza",      "price": 130000,   "shopName": "Belleza Nova",            "shopWhatsapp": "+595 71 000004" },
+    { "name": "Secador de pelo",                "category": "Belleza",      "price": 280000,   "shopName": "Belleza Nova",            "shopWhatsapp": "+595 71 000004" },
+    { "name": "Crema hidratante 200ml",         "category": "Belleza",      "price": 65000,    "shopName": "Belleza Nova",            "shopWhatsapp": "+595 71 000004" },
+
+    { "name": "Lentes de sol Aero",             "category": "Óptica",       "price": 180000,   "shopName": "Óptica Vision",           "shopWhatsapp": "+595 71 000003" },
+    { "name": "Taladro percutor 750W",          "category": "Ferretería",   "price": 620000,   "shopName": "FerreTotal",              "shopWhatsapp": "+595 71 000010" },
+    { "name": "Caja herramientas 50 pzas",      "category": "Ferretería",   "price": 280000,   "shopName": "FerreTotal",              "shopWhatsapp": "+595 71 000010" },
+
+    { "name": "Yerba mate 1kg",                 "category": "Alimentos",    "price": 30000,    "shopName": "Super La Costa",          "shopWhatsapp": "+595 71 000011" },
+    { "name": "Aceite de oliva 500ml",          "category": "Alimentos",    "price": 60000,    "shopName": "Super La Costa",          "shopWhatsapp": "+595 71 000011" }
+  ]
+}
+</script>
+<script>
+(function () {
+  function ready(fn){ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
+
+  ready(function () {
+    const listEl = document.getElementById('recentProductsList');
+    if (!listEl) return;
+
+    const fmtPYG = new Intl.NumberFormat('es-PY', { style: 'currency', currency: 'PYG', maximumFractionDigits: 0 });
+    const esc = (s='') => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    const cleanDigits = (s='') => String(s).replace(/\D/g,'');
+
+    function waUrl(phone, shopName, productName){
+      const digits = cleanDigits(phone || '');
+      if(!digits) return '#';
+      const msg = `Hola ${shopName||'tienda'}, vi este producto en Zona Compras: ${productName||''}`;
+      return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function row({ name, category, price, shopName, shopWhatsapp }) {
+      const hrefWA = waUrl(shopWhatsapp, shopName, name);
+      return `
+      <div class="grid grid-cols-5 md:grid-cols-12 items-center gap-x-4 md:gap-x-8 px-4 py-3 hover:bg-slate-50">
+        <div class="col-span-1 md:col-span-5 truncate text-sm font-medium">${esc(name)}</div>
+        <div class="col-span-1 md:col-span-3 truncate text-xs text-slate-500">${esc(category || 'Sin categoría')}</div>
+        <div class="col-span-1 md:col-span-2 text-right whitespace-nowrap tabular-nums text-sm font-semibold text-brand-blue">
+          ${fmtPYG.format(Number(price) || 0)}
+        </div>
+        <div class="col-span-1 md:col-span-1 truncate text-xs sm:text-sm">${esc(shopName || 'Tienda')}</div>
+        <div class="col-span-1 md:col-span-1 flex justify-center">
+          <a href="${hrefWA}" target="_blank" rel="noopener"
+             class="group inline-flex items-center gap-2 rounded-lg bg-brand-blue px-2.5 py-1.5
+                    text-xs font-semibold text-white hover:bg-brand-blue/90 focus:outline-none
+                    focus-visible:ring-2 focus-visible:ring-brand-blue"
+             aria-label="Consultar por WhatsApp a ${esc(shopName || 'Tienda')}">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .04 5.35.04 11.96c0 2.1.55 4.07 1.6 5.84L0 24l6.36-1.62a11.94 11.94 0 0 0 5.66 1.44h.01c6.61 0 11.96-5.35 11.96-11.96 0-3.2-1.25-6.21-3.47-8.42ZM12.03 21.3h-.01a9.36 9.36 0 0 1-4.77-1.3l-.34-.2-3.77.96 1-3.67-.22-.38a9.31 9.31 0 1 1 8.11 4.59Zm5.43-6.95c-.3-.15-1.75-.86-2.02-.96s-.47-.15-.67.15-.77.96-.95 1.15-.35.23-.64.08a7.63 7.63 0 0 1-2.25-1.39 8.43 8.43 0 0 1-1.56-1.94c-.16-.26 0-.4.12-.55.13-.13.3-.34.44-.51.15-.17.2-.3.31-.51.1-.2.05-.38-.02-.53-.07-.15-.67-1.61-.92-2.21-.24-.57-.49-.5-.67-.51h-.57c-.2 0-.53.08-.8.38s-1.05 1.03-1.05 2.52 1.08 2.92 1.23 3.12c.15.2 2.13 3.25 5.17 4.56.72.31 1.29.49 1.73.63.73.23 1.4.2 1.92.12.59-.09 1.75-.72 2-1.4.25-.69.25-1.27.18-1.4-.08-.12-.28-.2-.57-.34Z"/>
+            </svg>
+            <span class="sr-only">Consultar por WhatsApp</span>
+          </a>
+        </div>
+      </div>`;
+    }
+
+    // 1) Fuente: JSON embebido
+    const el = document.getElementById('recentProductsData');
+    try {
+      const data = el ? JSON.parse(el.textContent || '{}') : null;
+      const items = Array.isArray(data) ? data : data?.items;
+      if (Array.isArray(items) && items.length) {
+        listEl.innerHTML = items.map(row).join('');
+      }
+    } catch (e) {
+      console.warn('No se pudo leer recentProductsData:', e);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

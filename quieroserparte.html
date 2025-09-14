@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Quiero ser parte | Zona Compras</title>
+  <meta name="description" content="Formulario para solicitar un perfil de tienda en Zona Compras."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com/3.4.10"></script>
+
+  <!-- Cloudflare Turnstile (invisible) -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { 'brand-red':'#EB5757','brand-blue':'#416A8D' },
+          container: { center: true, padding: '1rem' }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial; }
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    /* Honeypot (anti-bot) */
+    .hp{position:absolute !important;left:-10000px !important;top:auto !important;width:1px !important;height:1px !important;overflow:hidden !important;}
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+  <!-- Header -->
+  <header class="border-b border-slate-200 bg-white/90 backdrop-blur sticky top-0 z-40">
+    <div class="container flex items-center justify-between py-3">
+      <a href="index.html" class="flex items-center gap-2" aria-label="Zona Compras - Inicio">
+        <img src="https://placehold.org/180x36" alt="Zona Compras" class="h-8 w-auto object-contain">
+      </a>
+      <nav class="hidden md:flex items-center gap-6" aria-label="Principal">
+        <a href="index.html" class="text-sm font-medium hover:text-brand-blue">Inicio</a>
+        <a href="tiendas.html" class="text-sm font-medium hover:text-brand-blue">Tiendas</a>
+        <a href="#" class="text-sm font-medium hover:text-brand-blue">Zonas</a>
+        <a href="#" class="text-sm font-medium hover:text-brand-blue">En Vivo</a>
+        <a href="quiero-ser-parte.html" class="text-sm font-semibold text-white bg-brand-red px-3 py-1.5 rounded-lg hover:bg-brand-red/90">Quiero ser parte</a>
+      </nav>
+      <a href="quiero-ser-parte.html" class="md:hidden inline-flex items-center rounded-lg bg-brand-red px-3 py-1.5 text-sm font-semibold text-white">Quiero ser parte</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="border-b border-slate-200 bg-slate-50/60">
+      <div class="container py-8">
+        <h1 class="text-2xl sm:text-3xl font-bold">Quiero ser parte</h1>
+        <p class="mt-2 text-sm text-slate-600 max-w-2xl">
+          Completá este formulario y nos pondremos en contacto para habilitarte un perfil de tienda en <strong>Zona Compras</strong>.
+        </p>
+
+        <!-- Pasos -->
+        <ol class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <li class="rounded-xl border border-slate-200 bg-white p-4">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-blue text-white text-xs font-bold">1</span>
+            <span class="ml-2 font-semibold">Completá tus datos</span>
+          </li>
+          <li class="rounded-xl border border-slate-200 bg-white p-4">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-blue text-white text-xs font-bold">2</span>
+            <span class="ml-2 font-semibold">Revisamos y validamos</span>
+          </li>
+          <li class="rounded-xl border border-slate-200 bg-white p-4">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-blue text-white text-xs font-bold">3</span>
+            <span class="ml-2 font-semibold">Habilitamos tu perfil</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Formulario -->
+    <section class="container py-8">
+      <form id="applyForm" novalidate class="grid grid-cols-1 gap-6">
+        <!-- Datos de la tienda -->
+        <fieldset class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <legend class="px-2 text-base font-semibold">Datos de la tienda</legend>
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="storeName" class="block text-xs font-medium text-slate-600">Nombre de la tienda *</label>
+              <input id="storeName" name="storeName" required placeholder="Ej: Casa López"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"/>
+              <p class="mt-1 hidden text-xs text-brand-red" data-err-for="storeName">Campo obligatorio.</p>
+            </div>
+            <div>
+              <label for="category" class="block text-xs font-medium text-slate-600">Categoría *</label>
+              <select id="category" name="category" required
+                      class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue">
+                <option value="">Seleccioná…</option>
+                <option>Moda</option><option>Electrónicos</option><option>Hogar</option>
+                <option>Deportes</option><option>Belleza</option><option>Óptica</option><option>Varios</option>
+              </select>
+              <p class="mt-1 hidden text-xs text-brand-red" data-err-for="category">Seleccioná una categoría.</p>
+            </div>
+            <div>
+              <label for="zone" class="block text-xs font-medium text-slate-600">Zona *</label>
+              <select id="zone" name="zone" required
+                      class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue">
+                <option value="">Seleccioná…</option>
+                <option>Zona Alta</option><option>Circuito Comercial</option><option>Microcentro</option><option>Costanera</option>
+              </select>
+              <p class="mt-1 hidden text-xs text-brand-red" data-err-for="zone">Seleccioná una zona.</p>
+            </div>
+            <div>
+              <label for="website" class="block text-xs font-medium text-slate-600">Sitio web (opcional)</label>
+              <input id="website" name="website" type="url" placeholder="https://tutienda.com"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"/>
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="about" class="block text-xs font-medium text-slate-600">Descripción breve (máx. 300)</label>
+              <textarea id="about" name="about" maxlength="300" rows="3" placeholder="Contanos qué vendés y por qué elegirte…"
+                        class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"></textarea>
+            </div>
+
+            <div>
+              <label for="street" class="block text-xs font-medium text-slate-600">Dirección *</label>
+              <input id="street" name="street" required placeholder="Calle y número"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"/>
+              <p class="mt-1 hidden text-xs text-brand-red" data-err-for="street">Indicá la dirección.</p>
+            </div>
+            <div>
+              <label for="city" class="block text-xs font-medium text-slate-600">Ciudad *</label>
+              <input id="city" name="city" required value="Encarnación"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"/>
+              <p class="mt-1 hidden text-xs text-brand-red" data-err-for="city">Indicá la ciudad.</p>
+            </div>
+            <div>
+              <label for="reference" class="block text-xs font-medium text-slate-600">Referencia (opcional)</label>
+              <input id="reference" name="reference" placeholder="Cerca de…"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"/>
+            </div>
+            <div>
+              <label for="hours" class="block text-xs font-medium text-slate-600">Horario (opcional)</label>
+              <input id="hours" name="hours" placeholder="Lun–Sáb 08:00–18:00"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"/>
+            </div>
+
+            <div>
+              <label for="logoUrl" class="block text-xs font-medium text-slate-600">Logo (URL opcional)</label>
+              <input id="logoUrl" name="logoUrl" type="url" placeholder="https://…/logo.webp"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"/>
+              <p class="mt-2 text-xs text-slate-500">Sugerido: 150×150, WebP/JPG, &lt;100KB.</p>
+            </div>
+            <div class="flex items-end">
+              <img id="logoPreview" alt="Vista previa del logo" class="h-16 w-16 rounded-lg object-contain ring-1 ring-slate-100 hidden"/>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Contacto -->
+        <fieldset class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <legend class="px-2 text-base font-semibold">Contacto</legend>
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="contactName" class="block text-xs font-medium text-slate-600">Nombre y apellido *</label>
+              <input id="contactName" name="contactName" required placeholder="Tu nombre"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"/>
+              <p class="mt-1 hidden text-xs text-brand-red" data-err-for="contactName">Campo obligatorio.</p>
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-medium text-slate-600">Email *</label>
+              <input id="email" name="email" type="email" required placeholder="tucorreo@ejemplo.com"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"/>
+              <p class="mt-1 hidden text-xs text-brand-red" data-err-for="email">Ingresá un email válido.</p>
+            </div>
+            <div>
+              <label for="phone" class="block text-xs font-medium text-slate-600">Teléfono / WhatsApp *</label>
+              <input id="phone" name="phone" required placeholder="+595 71 000 000"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"/>
+              <p class="mt-1 hidden text-xs text-brand-red" data-err-for="phone">Indicá un teléfono válido.</p>
+            </div>
+            <div>
+              <label for="socialFB" class="block text-xs font-medium text-slate-600">Facebook (opcional)</label>
+              <input id="socialFB" name="socialFB" type="url" placeholder="https://facebook.com/tu-tienda"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"/>
+            </div>
+            <div>
+              <label for="socialIG" class="block text-xs font-medium text-slate-600">Instagram (opcional)</label>
+              <input id="socialIG" name="socialIG" type="url" placeholder="https://instagram.com/tu-tienda"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"/>
+            </div>
+            <div>
+              <label for="socialTT" class="block text-xs font-medium text-slate-600">TikTok (opcional)</label>
+              <input id="socialTT" name="socialTT" type="url" placeholder="https://www.tiktok.com/@tu-tienda"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-blue"/>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Aceptación + Turnstile (invisible) -->
+        <fieldset class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <legend class="px-2 text-base font-semibold">Confirmación</legend>
+          <div class="mt-3 flex items-start gap-2">
+            <input id="terms" name="terms" type="checkbox" required class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-blue focus:ring-brand-blue"/>
+            <label for="terms" class="text-sm text-slate-700">Acepto que me contacten para finalizar el alta del perfil de tienda.</label>
+          </div>
+          <p class="mt-1 hidden text-xs text-brand-red" data-err-for="terms">Debés aceptar para continuar.</p>
+
+          <!-- Turnstile invisible container (no UI visible) -->
+          <div id="cf-turnstile" class="mt-2"></div>
+          <p class="mt-1 text-[11px] text-slate-500">Protegido por Cloudflare Turnstile.</p>
+
+          <!-- Honeypot -->
+          <div class="hp">
+            <label for="website_hp">No completar</label>
+            <input id="website_hp" name="website_hp" type="text" autocomplete="off"/>
+          </div>
+
+          <div class="mt-4 flex items-center gap-3">
+            <button id="submitBtn" type="submit" class="inline-flex items-center rounded-lg bg-brand-blue px-4 py-2 text-sm font-semibold text-white hover:bg-brand-blue/90">
+              Enviar solicitud
+            </button>
+            <button id="resetBtn" type="reset" class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:border-brand-blue hover:text-brand-blue">
+              Limpiar
+            </button>
+          </div>
+
+          <!-- Estado -->
+          <div id="formStatus" class="mt-4 hidden"></div>
+        </fieldset>
+      </form>
+
+      <!-- Fallback (resultado JSON / mailto) -->
+      <div id="fallbackBox" class="mt-6 hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold">Tu solicitud</h2>
+        <p class="mt-1 text-sm text-slate-600">El backend aún no respondió. Podés <strong>copiar</strong> o <strong>descargar</strong> este JSON y enviarlo por email.</p>
+        <pre id="payloadPre" class="mt-3 overflow-x-auto rounded-lg bg-slate-50 p-3 text-xs text-slate-700"></pre>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <button id="copyJson" type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:border-brand-blue hover:text-brand-blue">Copiar JSON</button>
+          <button id="downloadJson" type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:border-brand-blue hover:text-brand-blue">Descargar JSON</button>
+          <a id="mailtoLink" href="mailto:contacto@zonacompras.py?subject=Solicitud%20de%20alta%20de%20tienda&body="
+             class="rounded-lg bg-brand-red px-3 py-2 text-sm font-semibold text-white hover:bg-brand-red/90">Enviar por email</a>
+          <p class="text-xs text-slate-500">Cambiá <code>contacto@zonacompras.py</code> por el correo real.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-slate-200 bg-slate-50">
+    <div class="container py-8 grid gap-8 md:grid-cols-3">
+      <div>
+        <h3 class="text-base font-semibold">Acerca de</h3>
+        <p class="mt-2 text-sm text-slate-600">Guía de comercios por zonas de Encarnación, Paraguay.</p>
+      </div>
+      <div>
+        <h3 class="text-base font-semibold">Enlaces</h3>
+        <ul class="mt-2 space-y-2 text-sm text-slate-600">
+          <li><a class="hover:text-brand-blue" href="index.html">Inicio</a></li>
+          <li><a class="hover:text-brand-blue" href="tiendas.html">Tiendas</a></li>
+          <li><a class="hover:text-brand-blue" href="quiero-ser-parte.html">Quiero ser parte</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-base font-semibold">Contacto</h3>
+        <ul class="mt-2 space-y-2 text-sm text-slate-600">
+          <li><a class="hover:text-brand-blue" href="#">Escríbenos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-200">
+      <div class="container flex flex-col sm:flex-row items-center justify-between gap-3 py-4 text-sm text-slate-600">
+        <p>Zona Compras ©Copyright 2025 by <a href="https://soteweb.com" target="_blank" class="text-brand-blue hover:underline">Soteweb</a></p>
+        <div class="flex items-center gap-4">
+          <a href="#" class="hover:text-brand-blue">Facebook</a>
+          <a href="#" class="hover:text-brand-blue">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Turnstile setup =====
+    let CF_WIDGET_ID = null;
+    function onTurnstileLoad(){
+      try {
+        CF_WIDGET_ID = turnstile.render('#cf-turnstile', {
+          sitekey: 'YOUR_TURNSTILE_SITE_KEY',
+          callback: onTurnstileSuccess,
+          size: 'invisible',
+          action: 'apply_form'
+        });
+      } catch (e) {
+        console.error('Turnstile render error', e);
+      }
+    }
+    async function onTurnstileSuccess(token){
+      await enviarSolicitud(token);
+      try { turnstile.reset(CF_WIDGET_ID); } catch(_){}
+    }
+
+    // ===== Helpers =====
+    const $$ = sel => document.querySelector(sel);
+    const show = (el, yes=true) => el.classList.toggle('hidden', !yes);
+    const sanitizePhone = s => (s||'').replace(/\D/g,'');
+    const safe = s => (s||'').toString().trim();
+
+    // Logo preview
+    $$('#logoUrl')?.addEventListener('input', (e)=>{
+      const url = e.target.value.trim();
+      const img = $$('#logoPreview');
+      if(url){ img.src = url; img.classList.remove('hidden'); }
+      else { img.src = ''; img.classList.add('hidden'); }
+    });
+
+    // Build payload (reutilizable)
+    function buildPayload(){
+      return {
+        store: {
+          name: safe($$('#storeName').value),
+          category: safe($$('#category').value),
+          zone: safe($$('#zone').value),
+          about: safe($$('#about').value),
+          website: safe($$('#website').value),
+          address: {
+            street: safe($$('#street').value),
+            city: safe($$('#city').value),
+            reference: safe($$('#reference').value)
+          },
+          hours: safe($$('#hours').value),
+          logoUrl: safe($$('#logoUrl').value),
+          socials: {
+            fb: safe($$('#socialFB').value),
+            ig: safe($$('#socialIG').value),
+            tt: safe($$('#socialTT').value)
+          }
+        },
+        contact: {
+          name: safe($$('#contactName').value),
+          email: safe($$('#email').value),
+          phone: sanitizePhone($$('#phone').value)
+        },
+        meta: {
+          submittedAt: new Date().toISOString(),
+          source: location.href,
+          ua: navigator.userAgent,
+          captchaProvider: 'turnstile'
+        }
+      };
+    }
+
+    // Submit handler: validaciones + ejecutar Turnstile
+    $$('#applyForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+
+      // Validación simple
+      const requiredIds = ['storeName','category','zone','street','city','contactName','email','phone','terms'];
+      let valid = true;
+      requiredIds.forEach(id=>{
+        const el = document.getElementById(id);
+        const err = document.querySelector(`[data-err-for="${id}"]`);
+        const isCheckbox = el.type === 'checkbox';
+        const ok = isCheckbox ? el.checked : !!el.value.trim();
+        el.setAttribute('aria-invalid', ok ? 'false':'true');
+        if(err) err.classList.toggle('hidden', ok);
+        if(!ok) valid = false;
+      });
+      const emailEl = $$('#email');
+      if(emailEl.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
+        emailEl.setAttribute('aria-invalid','true');
+        const err = document.querySelector('[data-err-for="email"]');
+        if(err){ err.textContent = 'Formato de email inválido.'; err.classList.remove('hidden'); }
+        valid = false;
+      }
+      // Honeypot
+      if($$('#website_hp').value){ return; }
+
+      const fs = $$('#formStatus');
+      if(!valid){
+        fs.innerHTML = '<p class="text-sm text-brand-red">Revisá los campos obligatorios.</p>';
+        show(fs, true);
+        return;
+      }
+
+      // Ejecutar Turnstile invisible -> llama onTurnstileSuccess(token)
+      if (typeof turnstile === 'undefined' || !CF_WIDGET_ID){
+        fs.innerHTML = '<p class="text-sm text-brand-red">No se pudo cargar la protección anti-spam. Recargá la página e intentá de nuevo.</p>';
+        show(fs, true);
+        return;
+      }
+      $$('#submitBtn').disabled = true; $$('#submitBtn').textContent = 'Validando…';
+      try { turnstile.execute(CF_WIDGET_ID); } catch(e){
+        fs.innerHTML = '<p class="text-sm text-brand-red">Error al ejecutar Turnstile. Probá nuevamente.</p>';
+        show(fs, true);
+        $$('#submitBtn').disabled = false; $$('#submitBtn').textContent = 'Enviar solicitud';
+      }
+    });
+
+    // Envío al backend (o fallback)
+    async function enviarSolicitud(token){
+      const form = $$('#applyForm');
+      const statusBox = $$('#formStatus');
+      const payload = buildPayload();
+      payload.meta.captchaToken = token;
+
+      let ok = false, ref = null, respJson = null;
+      try{
+        const res = await fetch('/api/applications', {
+          method:'POST',
+          headers: { 'Content-Type':'application/json', 'Accept':'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if(res.ok){
+          ok = true;
+          try { respJson = await res.json(); ref = respJson?.id || null; } catch{}
+        }
+      } catch(_){}
+
+      if(ok){
+        statusBox.innerHTML = `
+          <div class="rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-700">
+            ✅ ¡Gracias! Recibimos tu solicitud. ${ref ? `Código de referencia: <strong>${ref}</strong>` : ''}
+          </div>`;
+        show(statusBox, true);
+        form.reset();
+        $$('#logoPreview').classList.add('hidden');
+        show($$('#fallbackBox'), false);
+      } else {
+        statusBox.innerHTML = `
+          <div class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+            ⚠️ No pudimos contactar al servidor. Usá el método alternativo debajo.
+          </div>`;
+        show(statusBox, true);
+        const pretty = JSON.stringify(payload, null, 2);
+        $$('#payloadPre').textContent = pretty;
+        const shortBody = encodeURIComponent(
+          `Solicitud de alta de tienda\n\nTienda: ${payload.store.name}\nCategoría: ${payload.store.category}\nZona: ${payload.store.zone}\nDirección: ${payload.store.address.street}, ${payload.store.address.city}\nContacto: ${payload.contact.name} | ${payload.contact.email} | +${payload.contact.phone}\n\nJSON completo:\n${pretty.substring(0,1500)}...`
+        );
+        $$('#mailtoLink').href = `mailto:contacto@zonacompras.py?subject=${encodeURIComponent('Solicitud de alta de tienda')}&body=${shortBody}`;
+        show($$('#fallbackBox'), true);
+      }
+      $$('#submitBtn').disabled = false; $$('#submitBtn').textContent = 'Enviar solicitud';
+    }
+
+    // Copiar / Descargar fallback
+    $$('#copyJson').addEventListener('click', async ()=>{
+      const txt = $$('#payloadPre').textContent || '';
+      try{ await navigator.clipboard.writeText(txt); alert('Copiado al portapapeles'); }catch{ alert('No se pudo copiar'); }
+    });
+    $$('#downloadJson').addEventListener('click', ()=>{
+      const txt = $$('#payloadPre').textContent || '';
+      const blob = new Blob([txt], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'solicitud-tienda.json';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
+
+<!-- Solo cambiá YOUR_TURNSTILE_SITE_KEY por tu Site Key y listo. El backend debe verificar con el secret en siteverify. -->
+<!--Backend (verificación Turnstile)
+Endpoint: POST https://challenges.cloudflare.com/turnstile/v0/siteverify
+Params (x-www-form-urlencoded):
+secret=YOUR_TURNSTILE_SECRET
+response=<captchaToken> (lo que te mando en payload.meta.captchaToken)
+remoteip=<opcional>
+Aceptá la solicitud solo si success: true y (si usás action) coincide con apply_form. -->
